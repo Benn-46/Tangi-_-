@@ -1,0 +1,776 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Surprise 💜</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e6d6ff, #f2eaff, #dcc5fa, #eee2ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+  text-align: center;
+  color: #76518f;
+  padding: 25px 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 450px;
+  margin: auto;
+  padding: 20px 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* ANIMATIONS */
+
+.capybara {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: float-capy 3s ease-in-out infinite;
+}
+
+@keyframes float-capy {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  20% { opacity: .8; }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: .3;
+    transform: scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* TEXT */
+
+h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+  color: #a17ac4;
+}
+
+h1 {
+  font-size: 35px;
+  line-height: 1.3;
+  margin-bottom: 25px;
+  color: #8055a6;
+}
+
+/* BUTTONS */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  padding: 15px 24px;
+  border-radius: 50px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.yes, .next {
+  background: #a879ce;
+  color: white;
+  box-shadow: 0 5px 15px #a879ce66;
+}
+
+.yes:hover, .next:hover {
+  transform: scale(1.06);
+  background: #9362ba;
+}
+
+.no {
+  background: #e4d3f7;
+  color: #8055a6;
+}
+
+.no:hover {
+  transform: scale(1.06);
+  background: #d8c0f0;
+}
+
+/* PAGE SYSTEM */
+
+.page {
+  display: none;
+  animation: appear 1s ease;
+}
+
+#page1 {
+  display: block;
+}
+
+/* MUSIC CARD */
+
+.music-card {
+  background: #fcf9ff;
+  border: 2px solid #d8bdf5;
+  border-radius: 20px;
+  padding: 22px 18px;
+  margin: 20px 0;
+  box-shadow: 0 8px 20px #9670b330;
+}
+
+.music-icon {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.song-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #8055a6;
+  margin-bottom: 8px;
+}
+
+.artist {
+  font-size: 14px;
+  color: #a17ac4;
+  margin-bottom: 18px;
+}
+
+audio {
+  width: 100%;
+  height: 40px;
+  accent-color: #a879ce;
+}
+
+/* PARAGRAPHS */
+
+.message {
+  background: #fcf9ff;
+  border: 1px solid #e5d5f5;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px 0;
+  text-align: left;
+  box-shadow: 0 5px 15px #9670b315;
+}
+
+.message p {
+  color: #695477;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.message p:last-child {
+  margin-bottom: 0;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  position: relative;
+  margin-top: 25px;
+  padding: 15px;
+  background: #d8bdf5;
+  border: 3px solid #bd9add;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px #9670b340;
+}
+
+.envelope::before {
+  content: "💌";
+  position: absolute;
+  top: -28px;
+  right: -10px;
+  font-size: 35px;
+  transform: rotate(12deg);
+}
+
+/* LETTER */
+
+.letter {
+  background: #fcf9ff;
+  padding: 25px 19px;
+  border-radius: 8px;
+  border: 1px solid #e5d5f5;
+  max-height: 65vh;
+  overflow-y: auto;
+  text-align: left;
+  box-shadow: inset 0 0 15px #eee2ff;
+  scrollbar-width: thin;
+  scrollbar-color: #b99ad9 #f2eaff;
+}
+
+.letter h2 {
+  text-align: center;
+  font-size: 24px;
+  color: #8055a6;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #a17ac4;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.letter p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #695477;
+  margin-bottom: 19px;
+  overflow-wrap: break-word;
+}
+
+.ending {
+  text-align: center;
+  color: #8055a6 !important;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 25px;
+}
+
+.signature {
+  text-align: right;
+  color: #a17ac4 !important;
+  font-style: italic;
+  margin-top: 20px;
+}
+
+/* MEMORIES */
+
+.memories-title {
+  font-size: 29px;
+  color: #8055a6;
+  margin-bottom: 10px;
+}
+
+.memories-subtitle {
+  color: #a17ac4;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.photo-card {
+  background: #fcf9ff;
+  padding: 9px;
+  border: 2px solid #d8bdf5;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px #9670b330;
+  transition: .3s ease;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px #9670b360;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.photo-caption {
+  color: #8055a6;
+  font-size: 13px;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.image-error {
+  color: #a17ac4;
+  font-size: 12px;
+  padding: 25px 5px;
+  overflow-wrap: anywhere;
+}
+
+.memory-note {
+  background: #fcf9ff;
+  border: 1px solid #e5d5f5;
+  border-radius: 15px;
+  padding: 18px;
+  color: #695477;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+/* ENLARGED PHOTO */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(35, 15, 50, .92);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 75vh;
+  object-fit: contain;
+  border: 4px solid #e6d6ff;
+  border-radius: 15px;
+  box-shadow: 0 0 35px #c69bea88;
+  animation: zoomIn .35s ease;
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.lightbox-caption {
+  color: #f2eaff;
+  font-size: 16px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.close-lightbox {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: white;
+  background: #a879ce;
+  border: 2px solid #e6d6ff;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  font-size: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* DECORATIONS */
+
+.heart {
+  position: fixed;
+  bottom: -50px;
+  color: #b58ad9;
+  font-size: 25px;
+  animation: float 7s linear infinite;
+  opacity: .7;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: fixed;
+  color: #b58ad9;
+  font-size: 25px;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 400px) {
+  h1 { font-size: 29px; }
+  button { padding: 14px 19px; }
+  .letter { padding: 20px 15px; }
+  .letter p, .message p { font-size: 14px; }
+}
+
+@media (max-width: 350px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORATIONS -->
+
+<div class="sparkle" style="top:20%;left:15%;">✦</div>
+<div class="sparkle" style="top:30%;right:15%;">✧</div>
+<div class="sparkle" style="bottom:20%;left:20%;">✦</div>
+<div class="sparkle" style="bottom:30%;right:18%;">✧</div>
+
+<div class="container">
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page">
+
+  <div class="capybara">
+    <svg viewBox="0 0 220 180" width="220">
+      <ellipse cx="72" cy="48" rx="15" ry="18" fill="#9b633d"/>
+      <ellipse cx="145" cy="48" rx="15" ry="18" fill="#9b633d"/>
+      <ellipse cx="110" cy="105" rx="78" ry="58" fill="#bd8758"/>
+      <ellipse cx="110" cy="125" rx="40" ry="25" fill="#d9a477"/>
+      <circle cx="78" cy="91" r="5" fill="#302018"/>
+      <circle cx="142" cy="91" r="5" fill="#302018"/>
+      <ellipse cx="110" cy="119" rx="9" ry="6" fill="#302018"/>
+      <path d="M110 125 Q100 140 92 132 M110 125 Q120 140 128 132"
+        fill="none" stroke="#302018" stroke-width="3"
+        stroke-linecap="round"/>
+      <ellipse cx="62" cy="117" rx="12" ry="6" fill="#f39aab" opacity=".7"/>
+      <ellipse cx="158" cy="117" rx="12" ry="6" fill="#f39aab" opacity=".7"/>
+      <ellipse cx="65" cy="151" rx="18" ry="8" fill="#8c593a"/>
+      <ellipse cx="155" cy="151" rx="18" ry="8" fill="#8c593a"/>
+    </svg>
+  </div>
+
+  <h3>Hello My Tangi >3<</h3>
+  <h1>Will you accept my little surprise?</h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="showPage(2)">YES PLEASE 💜</button>
+    <button class="no" onclick="sayNo()">NO THANKS</button>
+  </div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page">
+
+  <h3>A Little Something For You 💜</h3>
+
+  <h1 style="font-size:29px;margin-bottom:10px;">
+    Before You Read...
+  </h1>
+
+  <p style="color:#a17ac4;margin-bottom:20px;">
+    I have something I want you to listen to first. ♡
+  </p>
+
+  <div class="music-card">
+    <div class="music-icon">🎧</div>
+    <div class="song-title">Be With You</div>
+    <div class="artist">The Ridleys 💜</div>
+
+    <audio controls preload="metadata">
+      <source src="./Be With You - The Ridleys.m4a" type="audio/mp4">
+      Your browser does not support audio.
+    </audio>
+
+    <p style="color:#a17ac4;font-size:12px;margin-top:12px;">
+      A little song that reminds me of you. ♡
+    </p>
+  </div>
+
+  <div class="message">
+    <p>
+      Hi, Tangi. Just like the song "Be With You" I want you to know na even in your ups and downs I will forever be by your side, Ill be your forever kakampi sa lahat, I will support you sa lahat ng wants mo no matter what :)
+    </p>
+  </div>
+
+  <p style="color:#a17ac4;font-size:13px;margin-bottom:20px;">
+    I hope you enjoy this little song. 🥹
+  </p>
+
+  <button class="next" onclick="showPage(3)">
+    OPEN YOUR LETTER 💌
+  </button>
+
+</div>
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page">
+
+  <h1 style="font-size:29px;margin-bottom:10px;">
+    A Letter For You
+  </h1>
+
+  <p style="color:#a17ac4;margin-bottom:20px;">
+    A little something from my heart. 💌
+  </p>
+
+  <div class="envelope">
+    <div class="letter">
+
+      <h2>To My Tangi 💜</h2>
+
+      <div class="subtitle">
+        Written with love, just for you.
+      </div>
+
+      <p>
+        First I just wanna say thank you, Tangi. Because you are the reason why Im still being strong everyday, you're the reason why I have to be a better person. I know na you know how grateful am I for your life, you being here by my side always helps me to feel better when I'm downed and those kulitan's with you it never fails to make me smile, even though we're not physically together you always finds a way to make me happy and to make my life joyful.b
+      </p>
+
+      <p>
+        I hope when I came into your life made it better I know I may not be the best man pero I know na I can treat you the way you wanted to. Yes sometimes we may encounter some problems along the way pero with us communicating and being with each other's side will make it easier. I know we're still to young to accomplish anything but I want YOU to be the one whose by my side when I accomplished what I wanted in life and those plans that we made on a random day, I hope all of it will come true and all of those will not be worth it if hindi ikaw yung kasama ko.
+      </p>
+
+      <p>
+        And actually I'm not really like this dati I don't know what made me write letters down for you pero isa lang yung sure ako, yun ay pag nagsusulat ako ng letters for you it always made me happy kasi I can now express my feelings towards my favorite person. I don't know if my past selfless, walang pake sa mundo, tamad self ko hindi maniniwala na ginagawa ko 'to right now HAHAHAHHA. It may sound unreal pero you're the reason why I'm being like this kainiszzz hauh, pero wala eh I love you talaga, it's just simple pero this is the only way I can freely express my feelings.
+      </p>
+
+      <p>
+        I made this website kasi wala pueh bored lang aq, charot. I made this kasi para you will always remember on how much I love you, I don't know anong naisip ko at gumawa me ng ganto pero isa lang yung sure ako, yun ay yung fact na mahal na mahal ka ng puso ko, Tangi. Tumupad ako sa usapan hauh, I didn't gastos anything just my time siguro? so you're not going to get angry kasi I didn't spend any money HAUSHAHAHA.
+      </p>
+
+      <p>
+        I just want you to know how much I appreciate, love, and care lahat ng ginagawa mueh para sakin/satin. I never felt this important sa buong buhay ko kaya I felt special for the first time, I don't have to worry if someone chooses someone over me, I don't have to overthink if I'm enough, I don't have to hide my feelings just to make my self not look helpless, kasi you're here na I have my Tangi by my side na. Kasi for the first time I have my someone who listens, cares, appreciates, and loves me kaya I'm super happy na you came into my life. At first it's pretty unexpected pero nung nakapag spend time na me with you I now know how much lucky I am to have you.
+      </p>
+
+      <p class="ending">
+        Kaya thank you and I love you my Tangi, Aber, Nini, Chinay, Asawa, Baby, Ninisaur, Nyaengzz ko 🥹🥹
+      </p>
+
+      <p class="signature">
+        With all my love, 💜
+      </p>
+
+    </div>
+  </div>
+
+  <button class="next" onclick="showPage(4)" style="margin-top:20px;">
+    SEE OUR MEMORIES 📸
+  </button>
+
+</div>
+
+<!-- PAGE 4 -->
+
+<div id="page4" class="page">
+
+  <h1 class="memories-title">Our Little Memories 💜</h1>
+
+  <p class="memories-subtitle">
+    Every picture holds a special memory with you. ♡
+  </p>
+
+  <div class="photo-gallery">
+
+    <div class="photo-card" onclick="openPhoto(this)">
+      <img src="./Tangi5.jpg" alt="Our first memory"
+           onerror="showImageError(this)">
+      <div class="photo-caption">My favorite person ♡</div>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto(this)">
+      <img src="./Tangi2.jpg" alt="Our second memory"
+           onerror="showImageError(this)">
+      <div class="photo-caption">One of my favorites 💗</div>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto(this)">
+      <img src="./Tangi1.jpg" alt="Our third memory"
+           onerror="showImageError(this)">
+      <div class="photo-caption">A special moment ✨</div>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto(this)">
+      <img src="./Tangi4.jpg" alt="Our fourth memory"
+           onerror="showImageError(this)">
+      <div class="photo-caption">Us together 🥹</div>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto(this)">
+      <img src="./Tangi3.jpg" alt="Our fifth memory"
+           onerror="showImageError(this)">
+      <div class="photo-caption">Another happy memory ♡</div>
+    </div>
+
+    <div class="photo-card" onclick="openPhoto(this)">
+      <img src="./Tangi6.jpg" alt="Our sixth memory"
+           onerror="showImageError(this)">
+      <div class="photo-caption">Forever grateful for you 💜</div>
+    </div>
+
+  </div>
+
+  <div class="memory-note">
+    Ill forever cherish these moments that we've shared. I always want you to remember how much I love and appreciates you, Tangi. Ill be your someone who listens, cares, and appreciates every effort that you've put for me :)
+  </div>
+
+  <button class="next" onclick="showPage(3)">
+    BACK TO MY LETTER 💌
+  </button>
+
+</div>
+
+</div>
+
+<!-- ENLARGED PHOTO VIEW -->
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+
+  <button class="close-lightbox" onclick="closePhoto(event)">
+    ×
+  </button>
+
+  <img id="enlargedPhoto" src="" alt="Enlarged memory">
+
+  <div class="lightbox-caption" id="photoCaption"></div>
+
+</div>
+
+<script>
+
+// CHANGE PAGES
+
+function showPage(pageNumber) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.style.display = "none";
+  });
+
+  const nextPage = document.getElementById("page" + pageNumber);
+  nextPage.style.display = "block";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// NO BUTTON
+
+function sayNo() {
+  document.querySelector("#page1 h1").innerHTML =
+    "Are you sure? 🥺💜";
+}
+
+// SHOW IMAGE ERROR
+
+function showImageError(image) {
+  image.style.display = "none";
+
+  const message = document.createElement("p");
+  message.className = "image-error";
+  message.textContent = "Photo not found: " + image.getAttribute("src");
+
+  image.parentElement.insertBefore(message, image.nextSibling);
+}
+
+// OPEN ENLARGED PHOTO
+
+function openPhoto(card) {
+  const image = card.querySelector("img");
+  const caption = card.querySelector(".photo-caption");
+
+  if (!image || !image.complete || image.naturalWidth === 0) {
+    return;
+  }
+
+  document.getElementById("enlargedPhoto").src = image.src;
+  document.getElementById("photoCaption").textContent =
+    caption.textContent;
+
+  document.getElementById("lightbox").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+// CLOSE ENLARGED PHOTO
+
+function closePhoto(event) {
+  if (event) {
+    event.stopPropagation();
+  }
+
+  document.getElementById("lightbox").classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+// CLOSE WITH ESCAPE KEY
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closePhoto();
+  }
+});
+
+// FLOATING HEARTS
+
+function createHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerHTML = Math.random() > 0.5 ? "♥" : "♡";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
